@@ -7,6 +7,7 @@
 const HARDCODED_SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/maryamsdesigns/",
   instagram: "https://www.instagram.com/maryamsdesigns01/",
+  tiktok: "https://www.tiktok.com/@maryamsdesigns01?_r=1&_t=ZS-9C2PcByZEpx",
   website: "https://maryamsdesigns.com/",
   pinterest: "https://pin.it/6lwDEyMaC"
 };
@@ -21,7 +22,7 @@ const DEFAULT_PROFILE = {
   email: "contact@maryamsdesgins.com",
   instagram: HARDCODED_SOCIAL_LINKS.instagram,
   facebook: HARDCODED_SOCIAL_LINKS.facebook,
-  tiktok: "https://tiktok.com/@maryamsdesgins",
+  tiktok: HARDCODED_SOCIAL_LINKS.tiktok,
   pinterest: HARDCODED_SOCIAL_LINKS.pinterest,
   website: HARDCODED_SOCIAL_LINKS.website,
   address: "Luxury Fashion Avenue, Boutique Studio, Lahore / Karachi",
@@ -326,7 +327,7 @@ const DEFAULT_LINKS = [
       // Social Links (Hardcoded official links so Firestore never overwrites them)
       if (els.instagramLink) els.instagramLink.href = HARDCODED_SOCIAL_LINKS.instagram;
       if (els.facebookLink) els.facebookLink.href = HARDCODED_SOCIAL_LINKS.facebook;
-      if (els.tiktokLink) els.tiktokLink.href = currentProfile.tiktok || "#";
+      if (els.tiktokLink) els.tiktokLink.href = HARDCODED_SOCIAL_LINKS.tiktok;
       if (els.pinterestLink) els.pinterestLink.href = HARDCODED_SOCIAL_LINKS.pinterest;
       if (els.websiteLink) els.websiteLink.href = HARDCODED_SOCIAL_LINKS.website;
 

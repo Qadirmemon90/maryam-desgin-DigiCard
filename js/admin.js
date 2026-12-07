@@ -8,10 +8,11 @@
 const OFFICIAL_SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/maryamsdesigns/",
   instagram: "https://www.instagram.com/maryamsdesigns01/",
+  tiktok: "https://www.tiktok.com/@maryamsdesigns01?_r=1&_t=ZS-9C2PcByZEpx",
   website: "https://maryamsdesigns.com/",
   pinterest: "https://pin.it/6lwDEyMaC"
 };
-const LINKS_SYNC_VERSION = "2026-12-08-social-links-v1";
+const LINKS_SYNC_VERSION = "2026-12-08-social-links-v2";
 
 const DEFAULT_PROFILE = {
   brandName: "Maryam's Desgins",
@@ -23,7 +24,7 @@ const DEFAULT_PROFILE = {
   email: "contact@maryamsdesgins.com",
   instagram: OFFICIAL_SOCIAL_LINKS.instagram,
   facebook: OFFICIAL_SOCIAL_LINKS.facebook,
-  tiktok: "https://tiktok.com/@maryamsdesgins",
+  tiktok: OFFICIAL_SOCIAL_LINKS.tiktok,
   pinterest: OFFICIAL_SOCIAL_LINKS.pinterest,
   website: OFFICIAL_SOCIAL_LINKS.website,
   address: "Luxury Fashion Avenue, Boutique Studio, Lahore / Karachi",
