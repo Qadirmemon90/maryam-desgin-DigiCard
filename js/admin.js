@@ -5,6 +5,14 @@
    maryamsdesign.com Dynamic Sync Engine & QR Code Studio
    ========================================================================== */
 
+const OFFICIAL_SOCIAL_LINKS = {
+  facebook: "https://www.facebook.com/maryamsdesigns/",
+  instagram: "https://www.instagram.com/maryamsdesigns01/",
+  website: "https://maryamsdesigns.com/",
+  pinterest: "https://pin.it/6lwDEyMaC"
+};
+const LINKS_SYNC_VERSION = "2026-12-08-social-links-v1";
+
 const DEFAULT_PROFILE = {
   brandName: "Maryam's Desgins",
   tagline: "Luxury Pret • Festive Edit • Bespoke Couture",
@@ -13,11 +21,11 @@ const DEFAULT_PROFILE = {
   phone: "+92 300 1234567",
   whatsapp: "https://wa.me/923001234567",
   email: "contact@maryamsdesgins.com",
-  instagram: "https://instagram.com/maryamsdesgins",
-  facebook: "https://facebook.com/maryamsdesgins",
+  instagram: OFFICIAL_SOCIAL_LINKS.instagram,
+  facebook: OFFICIAL_SOCIAL_LINKS.facebook,
   tiktok: "https://tiktok.com/@maryamsdesgins",
-  pinterest: "https://pinterest.com/maryamsdesgins",
-  website: "https://maryamsdesign.com",
+  pinterest: OFFICIAL_SOCIAL_LINKS.pinterest,
+  website: OFFICIAL_SOCIAL_LINKS.website,
   address: "Luxury Fashion Avenue, Boutique Studio, Lahore / Karachi",
   hours: "Mon - Sat: 11:00 AM - 9:00 PM",
   bio: "Artisanal Pret, Handcrafted Formals & Bespoke Bridal Couture created with meticulous hand embellishments and pure luxury fabrics. Designed for timeless elegance and unforgettable festive occasions.",
@@ -164,6 +172,7 @@ const DEMO_LINKS = [
 
       // Collections & Profile Controls
       saveProfileBtn: document.getElementById("saveProfileBtn"),
+      syncOfficialLinksBtn: document.getElementById("syncOfficialLinksBtn"),
       addLinkBtn: document.getElementById("addLinkBtn"),
       seedBtn: document.getElementById("seedBtn"),
       profileForm: document.getElementById("profileForm"),
@@ -520,7 +529,7 @@ const DEMO_LINKS = [
         const name = currentProfileData.brandName || "Maryam's Desgins";
         const phone = currentProfileData.phone || "+923000000000";
         const email = currentProfileData.email || "contact@maryamsdesign.com";
-        const site = currentProfileData.website || "https://maryamsdesign.com";
+        const site = currentProfileData.website || "https://maryamsdesigns.com/";
         return `BEGIN:VCARD\r\nVERSION:3.0\r\nFN:${name}\r\nORG:${name}\r\nTEL:${phone}\r\nEMAIL:${email}\r\nURL:${site}\r\nEND:VCARD`;
       }
 
@@ -686,7 +695,7 @@ const DEMO_LINKS = [
                 </div>
                 <div class="card-contact">
                   <div>📞 ${phone}</div>
-                  <div>🌐 maryamsdesign.com</div>
+                  <div>🌐 maryamsdesigns.com</div>
                 </div>
               </div>
               <div class="card card-back">
@@ -786,7 +795,10 @@ const DEMO_LINKS = [
 
         if (db) {
           if (activeBrandId === "default") {
-            await db.collection("settings").doc("profile").set(payload, { merge: true });
+            await db.collection("settings").doc("profile").set({
+              ...payload,
+              linksSyncVersion: LINKS_SYNC_VERSION
+            }, { merge: true });
           } else {
             await db.collection("settings").doc("brand_" + activeBrandId).set(payload, { merge: true });
           }
@@ -1055,7 +1067,7 @@ const DEMO_LINKS = [
 
             <label class="field-label sm:col-span-2">
               <span>Destination Link (URL or WhatsApp) *</span>
-              <input data-id="${id}" data-field="url" value="${escapeHtml(url)}" class="input" placeholder="https://maryamsdesign.com/pret or https://wa.me/..." />
+              <input data-id="${id}" data-field="url" value="${escapeHtml(url)}" class="input" placeholder="https://maryamsdesigns.com/pret or https://wa.me/..." />
             </label>
 
             <label class="field-label sm:col-span-2">
@@ -1197,12 +1209,34 @@ const DEMO_LINKS = [
     // ===================================================================
     // 8. DATA LISTENERS & SEEDING
     // ===================================================================
+    async function syncOfficialLinksToFirestore(brandId) {
+      if (!db) throw new Error("Firebase Firestore is not initialized.");
+      const docId = (!brandId || brandId === "default") ? "profile" : ("brand_" + brandId);
+      const payload = {
+        ...OFFICIAL_SOCIAL_LINKS,
+        linksSyncVersion: LINKS_SYNC_VERSION,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      await db.collection("settings").doc(docId).set(payload, { merge: true });
+      Object.assign(currentProfileData, OFFICIAL_SOCIAL_LINKS, { linksSyncVersion: LINKS_SYNC_VERSION });
+      fillProfileForm(currentProfileData);
+    }
+
     async function seedIfEmpty(force) {
       if (!db) return;
       const profileRef = db.collection("settings").doc("profile");
       const profileSnap = await profileRef.get();
       if (!profileSnap.exists) {
-        await profileRef.set(DEFAULT_PROFILE);
+        await profileRef.set({
+          ...DEFAULT_PROFILE,
+          linksSyncVersion: LINKS_SYNC_VERSION
+        });
+      } else {
+        const existing = profileSnap.data() || {};
+        if (existing.linksSyncVersion !== LINKS_SYNC_VERSION) {
+          await syncOfficialLinksToFirestore("default");
+          showGlobal("Updated social & website links synced to Firebase!", false);
+        }
       }
 
       if (force) {
@@ -1435,6 +1469,21 @@ const DEMO_LINKS = [
     }
 
     if (els.saveProfileBtn) els.saveProfileBtn.addEventListener("click", saveProfile);
+    if (els.syncOfficialLinksBtn) {
+      els.syncOfficialLinksBtn.addEventListener("click", async function () {
+        try {
+          els.syncOfficialLinksBtn.disabled = true;
+          els.syncOfficialLinksBtn.innerHTML = '<span>Syncing...</span>';
+          await syncOfficialLinksToFirestore(activeBrandId);
+          showGlobal("Official social & website links synced to Firebase!", false);
+        } catch (err) {
+          showGlobal("Firebase link sync error: " + err.message, true);
+        } finally {
+          els.syncOfficialLinksBtn.disabled = false;
+          els.syncOfficialLinksBtn.innerHTML = '<span>Sync Official Links to Firebase</span>';
+        }
+      });
+    }
     if (els.addLinkBtn) els.addLinkBtn.addEventListener("click", showDraftCard);
     if (els.makeDefaultBrandBtn) els.makeDefaultBrandBtn.addEventListener("click", makeBrandDefault);
 

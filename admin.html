@@ -487,15 +487,15 @@
                   </label>
                   <label class="field-label">
                     <span>Instagram URL</span>
-                    <input name="instagram" class="input" placeholder="https://instagram.com/maryamsdesgins" />
+                    <input name="instagram" class="input" placeholder="https://www.instagram.com/maryamsdesigns01/" />
                   </label>
                   <label class="field-label">
                     <span>Facebook URL</span>
-                    <input name="facebook" class="input" placeholder="https://facebook.com/maryamsdesgins" />
+                    <input name="facebook" class="input" placeholder="https://www.facebook.com/maryamsdesigns/" />
                   </label>
                   <label class="field-label">
                     <span>Official Website</span>
-                    <input name="website" class="input" placeholder="https://maryamsdesgins.com" />
+                    <input name="website" class="input" placeholder="https://maryamsdesigns.com/" />
                   </label>
                   <label class="field-label">
                     <span>TikTok URL</span>
@@ -503,18 +503,23 @@
                   </label>
                   <label class="field-label sm:col-span-2">
                     <span>Pinterest URL</span>
-                    <input name="pinterest" class="input" placeholder="https://pinterest.com/maryamsdesgins" />
+                    <input name="pinterest" class="input" placeholder="https://pin.it/6lwDEyMaC" />
                   </label>
                 </div>
               </div>
 
               <!-- Submit -->
-              <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+              <div class="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs text-gray-500">Changes sync instantly to all visitors in real-time.</span>
-                <button type="button" id="saveProfileBtn" class="btn-primary">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                  <span>Save Profile</span>
-                </button>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="syncOfficialLinksBtn" class="btn-secondary">
+                    <span>Sync Official Links to Firebase</span>
+                  </button>
+                  <button type="button" id="saveProfileBtn" class="btn-primary">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    <span>Save Profile</span>
+                  </button>
+                </div>
               </div>
             </form>
           </section>
@@ -623,7 +628,7 @@
 
                   <label id="qrCustomUrlWrap" class="field-label hidden">
                     <span>Custom Destination URL</span>
-                    <input id="qrCustomUrlInput" class="input" placeholder="https://maryamsdesign.com" />
+                    <input id="qrCustomUrlInput" class="input" placeholder="https://maryamsdesigns.com/" />
                   </label>
 
                   <div class="pt-3 border-t border-gray-100">

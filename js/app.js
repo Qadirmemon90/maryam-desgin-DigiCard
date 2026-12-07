@@ -12,11 +12,11 @@ const DEFAULT_PROFILE = {
   phone: "+92 300 1234567",
   whatsapp: "https://wa.me/923001234567",
   email: "contact@maryamsdesgins.com",
-  instagram: "https://instagram.com/maryamsdesgins",
-  facebook: "https://facebook.com/maryamsdesgins",
+  instagram: "https://www.instagram.com/maryamsdesigns01/",
+  facebook: "https://www.facebook.com/maryamsdesigns/",
   tiktok: "https://tiktok.com/@maryamsdesgins",
-  pinterest: "https://pinterest.com/maryamsdesgins",
-  website: "https://maryamsdesign.com",
+  pinterest: "https://pin.it/6lwDEyMaC",
+  website: "https://maryamsdesigns.com/",
   address: "Luxury Fashion Avenue, Boutique Studio, Lahore / Karachi",
   hours: "Mon - Sat: 11:00 AM - 9:00 PM",
   bio: "Artisanal Pret, Handcrafted Formals & Bespoke Bridal Couture created with meticulous hand embellishments and pure luxury fabrics. Designed for timeless elegance and unforgettable festive occasions.",
@@ -339,7 +339,7 @@ const DEFAULT_LINKS = [
         const ecc = currentProfile.qrEcc || "M";
         let payload = currentUrl;
         if (currentProfile.qrType === "vcard") {
-          payload = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:" + brandName + "\r\nORG:" + brandName + "\r\nTEL:" + cleanPhone(phoneNum) + "\r\nEMAIL:" + email + "\r\nURL:" + (currentProfile.website || "https://maryamsdesign.com") + "\r\nEND:VCARD";
+          payload = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:" + brandName + "\r\nORG:" + brandName + "\r\nTEL:" + cleanPhone(phoneNum) + "\r\nEMAIL:" + email + "\r\nURL:" + (currentProfile.website || "https://maryamsdesigns.com/") + "\r\nEND:VCARD";
         } else if (currentProfile.qrType === "whatsapp") {
           payload = waUrl;
         }
@@ -567,7 +567,7 @@ const DEFAULT_LINKS = [
     function downloadVCard() {
       const name = currentProfile.brandName || "Maryam's Desgins";
       const org = currentProfile.brandName || "Maryam's Desgins";
-      const website = currentProfile.website || "https://maryamsdesign.com";
+      const website = currentProfile.website || "https://maryamsdesigns.com/";
       const email = currentProfile.email || "contact@maryamsdesign.com";
       const phone = cleanPhone(currentProfile.phone || currentProfile.whatsapp || "+92 300 0000000");
       const title = currentProfile.tagline || "Luxury Pret & Couture Edit";
