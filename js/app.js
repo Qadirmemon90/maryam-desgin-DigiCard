@@ -4,6 +4,13 @@
    Multi-Brand URL Resolution & Real-time Firestore Synchronization
    ========================================================================== */
 
+const HARDCODED_SOCIAL_LINKS = {
+  facebook: "https://www.facebook.com/maryamsdesigns/",
+  instagram: "https://www.instagram.com/maryamsdesigns01/",
+  website: "https://maryamsdesigns.com/",
+  pinterest: "https://pin.it/6lwDEyMaC"
+};
+
 const DEFAULT_PROFILE = {
   brandName: "Maryam's Desgins",
   tagline: "Luxury Pret • Festive Edit • Bespoke Couture",
@@ -12,11 +19,11 @@ const DEFAULT_PROFILE = {
   phone: "+92 300 1234567",
   whatsapp: "https://wa.me/923001234567",
   email: "contact@maryamsdesgins.com",
-  instagram: "https://www.instagram.com/maryamsdesigns01/",
-  facebook: "https://www.facebook.com/maryamsdesigns/",
+  instagram: HARDCODED_SOCIAL_LINKS.instagram,
+  facebook: HARDCODED_SOCIAL_LINKS.facebook,
   tiktok: "https://tiktok.com/@maryamsdesgins",
-  pinterest: "https://pin.it/6lwDEyMaC",
-  website: "https://maryamsdesigns.com/",
+  pinterest: HARDCODED_SOCIAL_LINKS.pinterest,
+  website: HARDCODED_SOCIAL_LINKS.website,
   address: "Luxury Fashion Avenue, Boutique Studio, Lahore / Karachi",
   hours: "Mon - Sat: 11:00 AM - 9:00 PM",
   bio: "Artisanal Pret, Handcrafted Formals & Bespoke Bridal Couture created with meticulous hand embellishments and pure luxury fabrics. Designed for timeless elegance and unforgettable festive occasions.",
@@ -190,7 +197,7 @@ const DEFAULT_LINKS = [
 
     // Apply Profile data to all visual UI elements
     function applyProfile(data) {
-      currentProfile = { ...DEFAULT_PROFILE, ...(data || {}) };
+      currentProfile = { ...DEFAULT_PROFILE, ...(data || {}), ...HARDCODED_SOCIAL_LINKS };
 
       // Page Canvas Gradient
       if (currentProfile.pageBg) {
@@ -316,12 +323,12 @@ const DEFAULT_LINKS = [
         }
       }
 
-      // Social Links
-      if (els.instagramLink) els.instagramLink.href = currentProfile.instagram || "#";
-      if (els.facebookLink) els.facebookLink.href = currentProfile.facebook || "#";
+      // Social Links (Hardcoded official links so Firestore never overwrites them)
+      if (els.instagramLink) els.instagramLink.href = HARDCODED_SOCIAL_LINKS.instagram;
+      if (els.facebookLink) els.facebookLink.href = HARDCODED_SOCIAL_LINKS.facebook;
       if (els.tiktokLink) els.tiktokLink.href = currentProfile.tiktok || "#";
-      if (els.pinterestLink) els.pinterestLink.href = currentProfile.pinterest || "#";
-      if (els.websiteLink) els.websiteLink.href = currentProfile.website || "#";
+      if (els.pinterestLink) els.pinterestLink.href = HARDCODED_SOCIAL_LINKS.pinterest;
+      if (els.websiteLink) els.websiteLink.href = HARDCODED_SOCIAL_LINKS.website;
 
       // Services consultation links
       const brandDisplay = brandName || "Boutique";
